@@ -1,5 +1,7 @@
 # Object Operation Analysis
 
+[[_TOC_]]
+
 ## Object list
 
 - BOOKMARK
@@ -8,15 +10,17 @@
 - FOLDER
 - ARTICLE
 - SCREENSHOT
+- COMMENT
 
 ## BOOKMARK
 
 ### Attributes
 
-- url
+- url: unique
 - domain
-- owner
+- users: list of USER
 - title
+- alia
 - add_time
 - update_time
 - screenshots: list of SCREENSHOT
@@ -25,12 +29,13 @@
 - latest_article
 - tags: list of TAG
 - folder: relate to a FOLDER
+- comments: list of COMMENT
 
 ### Operations
 
 - add
 - delete
-- edit
+- edit_alia
 - update_screenshot
 - update_article
 - export
@@ -44,19 +49,23 @@
 
 ### Attributes
 
+- join_time
 - email: unique
 - phone: unique
 - password
 - username: unique
 - avatar
+- bookmarks: list of BOOKMAKR
+- folders: list of FOLDER
+- tags: list of TAG
 
 ### Operations
 
 - signup
 - login
 - reset_password
-- change_username
-- change_avatar
+- edit_username
+- edit_avatar
 
 ## TAG
 
@@ -70,8 +79,8 @@
 
 - add
 - delete
-- change_title
-- change_color
+- edit_title
+- edit_color
 
 ## FOLDER
 
@@ -87,7 +96,7 @@
 - add
 - delete
 - move: move a folder into another folder.
-- change_title
+- edit_title
 - add_subfolder
 
 ## ARTICLE
@@ -117,3 +126,18 @@
 ### Operations
 
 - save
+
+## COMMENT
+
+### Attributes
+
+- user: relate to a USER
+- create_time
+- content
+- bookmark: relate to a BOOKMARK
+
+### Operations
+
+- add
+- edit
+- delete
